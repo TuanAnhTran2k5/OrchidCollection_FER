@@ -1,0 +1,242 @@
+// ===== Tokens =====
+$bg-dark: #0f172a; // nền ngoài
+
+// Khắc phục khoảng trắng lộ ra từ nền mặc định của body (Bootstrap reboot)
+// giữa .profile-page và footer phía sau nó.
+html,
+body {
+  background-color: $bg-dark;
+  margin: 0;
+  min-height: 100%;
+}
+
+#root {
+  min-height: 100%;
+}
+$editor-bg: #0b1120; // nền cửa sổ editor
+$sidebar-bg: #111827;
+$accent: #38bdf8; // xanh sky - accent chính
+$accent-soft: rgba(56, 189, 248, 0.15);
+$text-primary: #e2e8f0;
+$text-muted: #94a3b8;
+$string-color: #a3e635; // xanh lá - chuỗi
+$keyword-color: #f472b6; // hồng - keyword
+$key-color: #fbbf24; // vàng - key object
+$border-color: rgba(148, 163, 184, 0.18);
+$radius-lg: 14px;
+$mono:
+  "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+@mixin smooth-effect {
+  transition: all 0.25s ease;
+}
+
+.profile-page {
+  background: radial-gradient(
+    circle at top,
+    lighten($bg-dark, 4%) 0%,
+    $bg-dark 70%
+  );
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  font-family: $mono;
+
+  .profile-window {
+    background: $editor-bg;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  // ===== Title bar giả lập code editor =====
+  .window-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    background: lighten($editor-bg, 4%);
+    border-bottom: 1px solid $border-color;
+
+    .window-dots {
+      display: flex;
+      gap: 8px;
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      .dot-red {
+        background: #f87171;
+      }
+      .dot-yellow {
+        background: #fbbf24;
+      }
+      .dot-green {
+        background: #4ade80;
+      }
+    }
+
+    .window-filename {
+      color: $text-muted;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  // ===== Sidebar trái =====
+  .profile-sidebar {
+    background: $sidebar-bg;
+    padding: 40px 28px;
+    text-align: center;
+    border-right: 1px solid $border-color;
+
+    .profile-avatar {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: $accent-soft;
+      border: 2px solid $accent;
+      color: $accent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      @include smooth-effect;
+
+      &:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.1);
+      }
+    }
+
+    .profile-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: $text-primary;
+      margin-bottom: 6px;
+    }
+
+    .profile-role {
+      color: $accent;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+
+      .role-bracket {
+        color: $text-muted;
+        margin: 0 4px;
+      }
+    }
+
+    .profile-skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+
+      .badge {
+        padding: 7px 12px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        font-family: $mono;
+      }
+    }
+
+    .profile-btn {
+      background: $accent;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: $bg-dark;
+      @include smooth-effect;
+
+      &:hover {
+        background: lighten($accent, 8%);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  // ===== Phần nội dung - code block =====
+  .profile-content {
+    padding: 40px 36px;
+    font-size: 0.92rem;
+    line-height: 1.9;
+
+    .code-line {
+      margin: 0;
+      color: $text-primary;
+      white-space: pre-wrap;
+    }
+
+    .code-indent {
+      padding-left: 28px;
+    }
+
+    .code-comment {
+      color: $text-muted;
+      font-style: italic;
+    }
+
+    .code-keyword {
+      color: $keyword-color;
+      font-weight: 600;
+    }
+
+    .code-var {
+      color: $accent;
+    }
+
+    .code-key {
+      color: $key-color;
+    }
+
+    .code-string {
+      color: $string-color;
+    }
+
+    .profile-info {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px dashed $border-color;
+
+      p {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        color: $text-primary;
+        font-size: 0.88rem;
+
+        svg {
+          color: $accent;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-page {
+    .profile-sidebar {
+      border-right: none;
+      border-bottom: 1px solid $border-color;
+    }
+
+    .profile-content {
+      padding: 28px 24px;
+
+      .code-line {
+        white-space: normal;
+      }
+    }
+  }
+}

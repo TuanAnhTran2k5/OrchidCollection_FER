@@ -1,0 +1,731 @@
+:root {
+  --background: rgb(238, 235, 255);
+  --foreground: rgb(67, 56, 110);
+
+  --card: rgb(255, 255, 255);
+  --card-foreground: rgb(30, 23, 70);
+
+  --primary: rgb(99, 103, 255);
+  --primary-foreground: rgb(255, 255, 255);
+  --primary-hover: rgb(132, 148, 255);
+
+  --secondary: rgb(238, 232, 255);
+  --secondary-foreground: rgb(76, 58, 168);
+
+  --muted: rgb(245, 243, 255);
+  --muted-foreground: rgb(100, 92, 150);
+
+  --success: rgb(16, 185, 129);
+  --success-foreground: rgb(255, 255, 255);
+
+  --destructive: rgb(239, 68, 68);
+  --border: rgb(225, 218, 250);
+  --ring: rgb(132, 148, 255);
+
+  --footer-start: rgb(40, 32, 90);
+  --footer-middle: rgb(20, 14, 56);
+  --footer-end: rgb(40, 32, 90);
+  --footer-foreground: rgb(255, 255, 255);
+  --footer-muted: rgb(201, 190, 255);
+
+  --radius: 0.625rem;
+}
+
+.app.dark {
+  --background: rgb(18, 14, 46);
+  --foreground: rgb(225, 218, 250);
+
+  --card: rgb(28, 22, 64);
+  --card-foreground: rgb(245, 243, 255);
+
+  --primary: rgb(132, 148, 255);
+  --primary-foreground: rgb(18, 14, 46);
+  --primary-hover: rgb(201, 190, 255);
+
+  --secondary: rgb(40, 32, 90);
+  --secondary-foreground: rgb(225, 218, 250);
+
+  --muted: rgb(32, 26, 74);
+  --muted-foreground: rgb(180, 170, 230);
+
+  --success: rgb(16, 185, 129);
+  --success-foreground: rgb(255, 255, 255);
+
+  --destructive: rgb(248, 113, 113);
+  --border: rgb(55, 44, 110);
+  --ring: rgb(132, 148, 255);
+
+  --footer-start: rgb(12, 9, 34);
+  --footer-middle: rgb(6, 4, 20);
+  --footer-end: rgb(12, 9, 34);
+  --footer-foreground: rgb(245, 243, 255);
+  --footer-muted: rgb(180, 170, 230);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  transition: all 0.3s ease;
+}
+
+h1 {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Orchids page — heading, loading state, error alert */
+h1.text-center {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+h1.text-center::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: var(--primary-hover);
+  border-radius: 99px;
+  margin: 14px auto 0;
+}
+
+.spinner-border.text-primary,
+.spinner-border {
+  color: var(--primary) !important;
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.3em;
+}
+
+.alert-danger {
+  background: rgba(239, 68, 68, 0.08) !important;
+  color: var(--destructive) !important;
+  border: 1px solid rgba(239, 68, 68, 0.25) !important;
+  border-radius: 14px !important;
+  font-weight: 500;
+  padding: 16px 20px !important;
+}
+
+.container {
+  max-width: 1300px;
+}
+
+/* Header */
+
+.app-navbar {
+  padding: 16px 0;
+  background: var(--primary);
+  box-shadow: 0 4px 16px rgba(99, 103, 255, 0.28);
+}
+
+/* 3-section layout: brand | nav links (center) | actions (right) */
+.app-navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.app-navbar .navbar-brand-custom {
+  flex-shrink: 0;
+}
+
+.app-navbar .navbar-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.app-navbar .navbar-nav.main-nav-links {
+  flex-grow: 1;
+  justify-content: center;
+  gap: 4px;
+}
+
+.app-navbar .navbar-actions {
+  flex-shrink: 0;
+  margin-left: 0;
+  padding-left: 20px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-navbar .navbar-actions::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 991px) {
+  .app-navbar .navbar-collapse {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .app-navbar .navbar-nav.main-nav-links {
+    justify-content: flex-start;
+  }
+
+  .app-navbar .navbar-actions {
+    padding-left: 0;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .app-navbar .navbar-actions::before {
+    display: none;
+  }
+}
+
+.navbar-brand-custom {
+  color: var(--primary-foreground) !important;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.nav-link {
+  color: var(--primary-foreground) !important;
+  font-weight: 600;
+}
+
+.nav-link.active {
+  color: rgb(255, 219, 253) !important;
+}
+
+.navbar-toggler {
+  background: var(--card) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Nav links — base hover/active polish (layout/spacing lives in Header.css) */
+.app-navbar .nav-link {
+  border-radius: 8px;
+  padding: 8px 16px !important;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-navbar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.app-navbar .nav-link.active {
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 700;
+}
+
+/* Logout button (Button variant="light") */
+.app-navbar .btn-light {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--primary) !important;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 8px 16px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.app-navbar .btn-light:hover {
+  background: var(--secondary) !important;
+  color: var(--secondary-foreground) !important;
+  transform: translateY(-1px);
+}
+
+/* Theme Toggle Button */
+
+.theme-btn {
+  width: 44px;
+  height: 44px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  transition: all 0.25s ease !important;
+  padding: 0 !important;
+  box-shadow: 0 2px 10px rgba(20, 14, 56, 0.25);
+}
+
+.theme-btn:hover {
+  background: var(--secondary) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary-hover) !important;
+  transform: scale(1.08);
+}
+
+.theme-btn:active {
+  transform: scale(0.95);
+}
+
+.theme-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.theme-btn:hover svg {
+  transform: rotate(20deg);
+}
+
+/* Google Login button wrapper — matches theme-btn's pill shape and border */
+.google-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  height: 44px;
+  padding: 0 22px;
+
+  background: linear-gradient(180deg, #ffffff, #f8f9ff) !important;
+  color: #202124 !important;
+
+  border-radius: 999px !important;
+  border: 2px solid #c9d6ff !important;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+
+  box-shadow:
+    0 3px 0 rgba(99, 103, 255, 0.25),
+    0 8px 18px rgba(20, 14, 56, 0.18);
+
+  transition: all 0.25s ease;
+}
+
+.google-btn:hover {
+  background: linear-gradient(180deg, #ffffff, #eef2ff) !important;
+  border-color: #ffffff !important;
+  color: var(--primary) !important;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 4px 0 rgba(255, 255, 255, 0.35),
+    0 12px 24px rgba(20, 14, 56, 0.25);
+}
+
+.google-btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    0 1px 0 rgba(99, 103, 255, 0.25),
+    0 5px 12px rgba(20, 14, 56, 0.18);
+}
+
+.google-btn svg {
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 1px;
+}
+
+.google-btn span {
+  white-space: nowrap;
+}
+/* Orchid Card */
+
+.orchid-card {
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  box-shadow: 0 4px 16px rgba(99, 103, 255, 0.08);
+}
+
+.orchid-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 36px rgba(99, 103, 255, 0.28) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+/* Image wrapper crops/cover nicely and clips the zoom on hover */
+.orchid-card .orchid-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+  display: block;
+}
+
+.orchid-card:hover .orchid-img {
+  transform: scale(1.08);
+}
+
+.orchid-card .card-body {
+  padding: 20px;
+}
+
+.orchid-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--primary) !important;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.orchid-text {
+  line-height: 2;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.orchid-text strong {
+  color: var(--card-foreground);
+  font-weight: 600;
+}
+
+/* Badges row spacing (mb-3 already in JSX) */
+.orchid-card .badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge {
+  font-size: 0.8rem;
+  padding: 8px 12px;
+}
+
+/* Button */
+
+.btn-primary {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 9px 18px;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(99, 103, 255, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+  box-shadow: 0 4px 14px rgba(99, 103, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Modal */
+
+.modal-content {
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 24px 60px rgba(30, 23, 70, 0.28) !important;
+  overflow: hidden;
+}
+
+.modal-header {
+  border-color: var(--border) !important;
+  background: var(--secondary);
+  padding: 18px 24px !important;
+}
+
+.modal-header .modal-title {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.modal-header .btn-close {
+  box-shadow: none !important;
+}
+
+.modal-footer {
+  border-color: var(--border) !important;
+  padding: 14px 24px !important;
+}
+
+.modal-body {
+  padding: 22px 24px !important;
+}
+
+.modal-body p {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  margin-bottom: 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.92rem;
+}
+
+.modal-body p:last-child {
+  border-bottom: none;
+}
+
+.modal-body p strong {
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.modal-img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(99, 103, 255, 0.18);
+}
+
+/* Detail Page */
+
+.detail-img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 15px 30px rgba(99, 103, 255, 0.25);
+}
+
+.detail-card,
+.contact-card {
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 24px rgba(99, 103, 255, 0.15);
+}
+
+.contact-card .card-body {
+  padding: 32px !important;
+}
+
+/* Form controls (OrchidForm, ContactPage, etc.) */
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-control {
+  background: var(--muted) !important;
+  color: var(--card-foreground) !important;
+  border: 1.5px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 11px 14px !important;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.6;
+}
+
+.form-control:focus {
+  background: var(--card) !important;
+  border-color: var(--ring) !important;
+  box-shadow: 0 0 0 3px rgba(99, 103, 255, 0.18) !important;
+  outline: none !important;
+}
+
+.form-control.is-invalid {
+  border-color: var(--destructive) !important;
+  background: rgba(239, 68, 68, 0.04) !important;
+}
+
+.form-control.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.invalid-feedback {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Checkboxes (Special / Natural) */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 0 !important;
+}
+
+.form-check-input {
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0 !important;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 0 3px rgba(99, 103, 255, 0.18);
+  border-color: var(--ring);
+}
+
+.form-check-label {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+/* Submit button (Create/Update Orchid) */
+.contact-card .btn-primary,
+.detail-card .btn-primary {
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  letter-spacing: 0.01em;
+}
+
+.detail-title {
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  padding: 20px 0;
+  background: linear-gradient(
+    135deg,
+    var(--footer-start),
+    var(--footer-middle),
+    var(--footer-end)
+  );
+  color: var(--footer-foreground);
+  
+}
+
+.footer p {
+  color: var(--footer-muted);
+}
+
+/* Lab 4 */
+
+.page-description {
+  color: var(--muted-foreground);
+  font-size: 1.05rem;
+}
+
+.about-card {
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 24px rgba(99, 103, 255, 0.15);
+}
+
+.nav-tabs .nav-link {
+  color: var(--primary) !important;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--primary) !important;
+  font-weight: 700;
+}
+
+.accordion-item {
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border-color: var(--border) !important;
+}
+
+.accordion-button {
+  background: var(--secondary) !important;
+  color: var(--secondary-foreground) !important;
+  font-weight: 700;
+}
+
+.accordion-button:not(.collapsed) {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+iframe {
+  border: none;
+  border-radius: 12px;
+}
+
+
+.orchid-form-page {
+  max-width: 1050px;
+}
+
+.orchid-form-page .contact-card {
+  padding: 12px;
+  border-radius: 22px !important;
+}
+
+.orchid-form-page .card-body {
+  padding: 32px !important;
+}
+
+.orchid-form-page .form-control {
+  height: 48px;
+}
+
+.orchid-form-page .form-label {
+  margin-bottom: 8px;
+}
+
+.orchid-form-page .form-check {
+  margin-top: 8px;
+}
+
+.orchid-form-page .btn-primary {
+  height: 50px;
+  margin-top: 10px;
+  border-radius: 14px;
+  font-size: 1rem;
+}
